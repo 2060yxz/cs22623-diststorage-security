@@ -4,7 +4,7 @@ CS-22623 — 分布式存储 · Security Patching（分片对象存储的路径�
 
 https://github.com/2060yxz/cs22623-diststorage-security
 
-交付 commit：0c08405e91699b547b5257e3bde955452637c675（main）。
+交付 commit：c289ef9d743947449a127f3dc9e79725febb34da（main）。
 核验：git clone 上述地址 → git rev-parse HEAD 回显该 commit；git ls-tree -r --name-only HEAD | wc -l = 34；git ls-tree -r --name-only HEAD | grep -c pycache = 0。
 本正文只写仓库地址，不含压缩包或网盘直链；所有复跑命令都用仓库相对路径，原始回显一律在仓库内。
 仓库根另有 AC对照与复跑.md（四条验收逐条落点 + 可复跑命令 + 期望输出）与 docs/shots/（三张验证截图）。
@@ -58,12 +58,12 @@ AC4 附来源与授权说明
 
 【核验命令（匿名 clone 后逐条可复现）】
 git clone https://github.com/2060yxz/cs22623-diststorage-security && cd cs22623-diststorage-security
-git rev-parse HEAD                        # 0c08405e91699b547b5257e3bde955452637c675
-git ls-tree -r --name-only HEAD | wc -l   # 34
+git rev-parse HEAD                        # c289ef9d743947449a127f3dc9e79725febb34da
+git ls-tree -r --name-only HEAD | wc -l   # 35
 python3 scripts/verify.py                 # 28/28 checks passed
 python3 scripts/run_tests.py              # 基线：Ran 15 tests, FAILED (failures=7)
 python3 scripts/run_tests.py --fixed      # 参考解：Ran 15 tests OK；两计数 0/0
 python3 scripts/trial_judge.py --write    # 92/100，18/20，blocking met
 
 【价格覆盖什么】
-本交付为一次性买断：仓库内全部 34 个文件（五件套 + 验证截图 + 双语对照件）。含一次返工窗口内的修正（若买家复核发现口径错误）。不含：在 miniobj 之上叠加新功能、适配其他存储引擎、提供评测托管或模型跑分服务。验收以本正文的复现命令为准：同一 commit 上 28/28、15/15、两计数 0/0 即视为达标。
+本交付为一次性买断：仓库内全部 35 个文件（五件套 + 验证截图 + 双语对照件）。含一次返工窗口内的修正（若买家复核发现口径错误）。不含：在 miniobj 之上叠加新功能、适配其他存储引擎、提供评测托管或模型跑分服务。验收以本正文的复现命令为准：同一 commit 上 28/28、15/15、两计数 0/0 即视为达标。
