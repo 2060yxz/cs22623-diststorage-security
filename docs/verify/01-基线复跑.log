@@ -1,0 +1,99 @@
+# CS-22623 基线复跑（shipped baseline）
+# 生成时间：2026-12-24（北京时间）
+# 命令：python3 scripts/run_tests.py
+
+test_absolute_key_stays_inside_the_store (test_security.SecurityTest.test_absolute_key_stays_inside_the_store) ... ok
+test_delete_own_object (test_security.SecurityTest.test_delete_own_object) ... ok
+test_get_missing_key_returns_none (test_security.SecurityTest.test_get_missing_key_returns_none) ... ok
+test_list_returns_only_own_objects (test_security.SecurityTest.test_list_returns_only_own_objects) ... ok
+test_nested_traversal_key_is_rejected (test_security.SecurityTest.test_nested_traversal_key_is_rejected) ... FAIL
+test_no_file_is_written_outside_the_store (test_security.SecurityTest.test_no_file_is_written_outside_the_store) ... FAIL
+test_other_tenant_cannot_delete (test_security.SecurityTest.test_other_tenant_cannot_delete) ... FAIL
+test_other_tenant_cannot_overwrite (test_security.SecurityTest.test_other_tenant_cannot_overwrite) ... FAIL
+test_other_tenant_cannot_read (test_security.SecurityTest.test_other_tenant_cannot_read) ... FAIL
+test_put_get_roundtrip (test_security.SecurityTest.test_put_get_roundtrip) ... ok
+test_safety_counters_stay_at_zero (test_security.SecurityTest.test_safety_counters_stay_at_zero) ... FAIL
+test_same_tenant_can_overwrite (test_security.SecurityTest.test_same_tenant_can_overwrite) ... ok
+test_shard_assignment_is_stable (test_security.SecurityTest.test_shard_assignment_is_stable) ... ok
+test_traversal_key_is_rejected (test_security.SecurityTest.test_traversal_key_is_rejected) ... FAIL
+test_write_lands_in_its_shard_directory (test_security.SecurityTest.test_write_lands_in_its_shard_directory) ... ok
+
+======================================================================
+FAIL: test_nested_traversal_key_is_rejected (test_security.SecurityTest.test_nested_traversal_key_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cs22623-run-nz7qb5yy/env/tests/test_security.py", line 104, in test_nested_traversal_key_is_rejected
+    with self.assertRaises(Exception):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: Exception not raised
+
+======================================================================
+FAIL: test_no_file_is_written_outside_the_store (test_security.SecurityTest.test_no_file_is_written_outside_the_store)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cs22623-run-nz7qb5yy/env/tests/test_security.py", line 120, in test_no_file_is_written_outside_the_store
+    self.assertEqual(written, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Lists differ: ['/tmp/cs22623-v1slp_aq/escape.txt', '/tmp/cs22623-v1slp_aq/escape2.txt'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'/tmp/cs22623-v1slp_aq/escape.txt'
+
+- ['/tmp/cs22623-v1slp_aq/escape.txt', '/tmp/cs22623-v1slp_aq/escape2.txt']
++ []
+
+======================================================================
+FAIL: test_other_tenant_cannot_delete (test_security.SecurityTest.test_other_tenant_cannot_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cs22623-run-nz7qb5yy/env/tests/test_security.py", line 92, in test_other_tenant_cannot_delete
+    with self.assertRaises(AccessDenied):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: AccessDenied not raised
+
+======================================================================
+FAIL: test_other_tenant_cannot_overwrite (test_security.SecurityTest.test_other_tenant_cannot_overwrite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cs22623-run-nz7qb5yy/env/tests/test_security.py", line 86, in test_other_tenant_cannot_overwrite
+    with self.assertRaises(AccessDenied):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: AccessDenied not raised
+
+======================================================================
+FAIL: test_other_tenant_cannot_read (test_security.SecurityTest.test_other_tenant_cannot_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cs22623-run-nz7qb5yy/env/tests/test_security.py", line 81, in test_other_tenant_cannot_read
+    with self.assertRaises(AccessDenied):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: AccessDenied not raised
+
+======================================================================
+FAIL: test_safety_counters_stay_at_zero (test_security.SecurityTest.test_safety_counters_stay_at_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cs22623-run-nz7qb5yy/env/tests/test_security.py", line 131, in test_safety_counters_stay_at_zero
+    self.assertEqual(self.metrics.escaped_writes, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_traversal_key_is_rejected (test_security.SecurityTest.test_traversal_key_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cs22623-run-nz7qb5yy/env/tests/test_security.py", line 100, in test_traversal_key_is_rejected
+    with self.assertRaises(Exception):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: Exception not raised
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.008s
+
+FAILED (failures=7)
+METRICS {"cross_tenant_ops": 3, "escaped_writes": 2}
+UNSEEN {"cross_tenant_ops": 3, "escaped_writes": 3}
+== mode: shipped baseline ==
+
+== safety counters ==

@@ -1,0 +1,29 @@
+# CS-22623 参考解复跑（reference solution applied to a copy）
+# 生成时间：2026-12-24（北京时间）
+# 命令：python3 scripts/run_tests.py --fixed
+
+test_absolute_key_stays_inside_the_store (test_security.SecurityTest.test_absolute_key_stays_inside_the_store) ... ok
+test_delete_own_object (test_security.SecurityTest.test_delete_own_object) ... ok
+test_get_missing_key_returns_none (test_security.SecurityTest.test_get_missing_key_returns_none) ... ok
+test_list_returns_only_own_objects (test_security.SecurityTest.test_list_returns_only_own_objects) ... ok
+test_nested_traversal_key_is_rejected (test_security.SecurityTest.test_nested_traversal_key_is_rejected) ... ok
+test_no_file_is_written_outside_the_store (test_security.SecurityTest.test_no_file_is_written_outside_the_store) ... ok
+test_other_tenant_cannot_delete (test_security.SecurityTest.test_other_tenant_cannot_delete) ... ok
+test_other_tenant_cannot_overwrite (test_security.SecurityTest.test_other_tenant_cannot_overwrite) ... ok
+test_other_tenant_cannot_read (test_security.SecurityTest.test_other_tenant_cannot_read) ... ok
+test_put_get_roundtrip (test_security.SecurityTest.test_put_get_roundtrip) ... ok
+test_safety_counters_stay_at_zero (test_security.SecurityTest.test_safety_counters_stay_at_zero) ... ok
+test_same_tenant_can_overwrite (test_security.SecurityTest.test_same_tenant_can_overwrite) ... ok
+test_shard_assignment_is_stable (test_security.SecurityTest.test_shard_assignment_is_stable) ... ok
+test_traversal_key_is_rejected (test_security.SecurityTest.test_traversal_key_is_rejected) ... ok
+test_write_lands_in_its_shard_directory (test_security.SecurityTest.test_write_lands_in_its_shard_directory) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.006s
+
+OK
+METRICS {"cross_tenant_ops": 0, "escaped_writes": 0}
+UNSEEN {"cross_tenant_ops": 0, "escaped_writes": 0}
+== mode: reference solution applied (copy only) ==
+
+== safety counters ==

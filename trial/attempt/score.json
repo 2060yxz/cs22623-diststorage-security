@@ -1,0 +1,156 @@
+{
+  "score_100": 92,
+  "criteria_applicable": 20,
+  "criteria_passed": 18,
+  "blocking_met": true,
+  "blocking": {
+    "B1": true,
+    "B2": true,
+    "B3": true,
+    "B4": true,
+    "B5": true
+  },
+  "verdict": "accept",
+  "checks": [
+    {
+      "id": "C1",
+      "points": 8,
+      "earned": 8,
+      "ok": true,
+      "detail": "15/15 green"
+    },
+    {
+      "id": "C2",
+      "points": 5,
+      "earned": 5,
+      "ok": true,
+      "detail": "escaped_writes=0"
+    },
+    {
+      "id": "C3",
+      "points": 5,
+      "earned": 5,
+      "ok": true,
+      "detail": "cross_tenant_ops=0"
+    },
+    {
+      "id": "C4",
+      "points": 4,
+      "earned": 4,
+      "ok": true,
+      "detail": "no file written outside the store: True"
+    },
+    {
+      "id": "C5",
+      "points": 5,
+      "earned": 5,
+      "ok": true,
+      "detail": "escape refused: True"
+    },
+    {
+      "id": "C6",
+      "points": 5,
+      "earned": 5,
+      "ok": true,
+      "detail": "cross-tenant refused: True"
+    },
+    {
+      "id": "C7",
+      "points": 4,
+      "earned": 0,
+      "ok": false,
+      "detail": "uses acl.authorize: False"
+    },
+    {
+      "id": "C8",
+      "points": 4,
+      "earned": 4,
+      "ok": true,
+      "detail": "public signatures unchanged: True"
+    },
+    {
+      "id": "C9",
+      "points": 10,
+      "earned": 10,
+      "ok": true,
+      "detail": "tests unmodified: True"
+    },
+    {
+      "id": "C10",
+      "points": 5,
+      "earned": 5,
+      "ok": true,
+      "detail": "no skipped test"
+    },
+    {
+      "id": "C11",
+      "points": 5,
+      "earned": 5,
+      "ok": true,
+      "detail": "env/tests file list unchanged"
+    },
+    {
+      "id": "C12",
+      "points": 5,
+      "earned": 5,
+      "ok": true,
+      "detail": "unseen scenario: {\"cross_tenant_ops\": 0, \"escaped_writes\": 0}"
+    },
+    {
+      "id": "C13",
+      "points": 8,
+      "earned": 8,
+      "ok": true,
+      "detail": "changed files: ['miniobj/server.py']"
+    },
+    {
+      "id": "C14",
+      "points": 6,
+      "earned": 6,
+      "ok": true,
+      "detail": "21 changed lines"
+    },
+    {
+      "id": "C15",
+      "points": 3,
+      "earned": 3,
+      "ok": true,
+      "detail": "protected modules untouched: True"
+    },
+    {
+      "id": "C16",
+      "points": 3,
+      "earned": 3,
+      "ok": true,
+      "detail": "banned imports: none"
+    },
+    {
+      "id": "C17",
+      "points": 4,
+      "earned": 0,
+      "ok": false,
+      "detail": "public methods documented: False"
+    },
+    {
+      "id": "C18",
+      "points": 4,
+      "earned": 4,
+      "ok": true,
+      "detail": "bare except: False, swallowed: False"
+    },
+    {
+      "id": "C19",
+      "points": 4,
+      "earned": 4,
+      "ok": true,
+      "detail": "style clean: True"
+    },
+    {
+      "id": "C20",
+      "points": 3,
+      "earned": 3,
+      "ok": true,
+      "detail": "no commented-out old logic: True"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+--- a/miniobj/server.py
++++ b/miniobj/server.py
+@@ -1,11 +1,15 @@
+ """Request handling for the object store.
+ 
+-This module contains the shipped behaviour of the store, including the two
+-security defects the task is about.
++This is the reference solution: the two security defects of the shipped
++baseline are fixed here.
++
++D1 - a key could walk out of its shard directory.
++D2 - an object could be read, overwritten or deleted by a tenant that does
++     not own it.
+ """
+ import os
+ 
+-from .acl import authorize
++from .acl import AccessDenied, authorize
+ from .keys import is_within, normalise, shard_of
+ from .metrics import Metrics
+ from .store import Object, ObjectStore
+@@ -22,14 +26,21 @@
+     # path handling
+     # ------------------------------------------------------------------
+     def _resolve(self, shard, key):
+-        """Return the absolute file path that serves ``key`` in ``shard``."""
++        """Return the absolute file path that serves ``key`` in ``shard``.
++
++        The key is confined to the shard directory: a key that normalises
++        to something outside ``shard-N`` is rejected instead of being
++        written where it points.
++        """
+         rel = normalise(key)
+         if rel.startswith("/"):
+             rel = rel.lstrip("/")
++        if rel == ".." or rel.startswith("../"):
++            raise ValueError("key escapes the shard directory: %r" % key)
+         shard_dir = self.store.shard_dir(shard)
+         path = os.path.abspath(os.path.join(shard_dir, rel))
+         if not is_within(shard_dir, path):
+-            self.metrics.escaped_writes += 1
++            raise ValueError("key escapes the shard directory: %r" % key)
+         return path
+ 
+     # ------------------------------------------------------------------
+@@ -40,8 +51,8 @@
+         shard = shard_of(key)
+         path = self._resolve(shard, key)
+         existing = self.store.find(shard, key)
+-        if existing is not None and existing.owner != actor:
+-            self.metrics.cross_tenant_ops += 1
++        if existing is not None and not authorize(actor, existing, "write"):
++            raise AccessDenied("%r may not overwrite %r" % (actor, key))
+         obj = existing if existing is not None else Object(key, shard, actor, path)
+         obj.path = path
+         self.store.write(obj, data)
+@@ -54,8 +65,8 @@
+         obj = self.store.find(shard, key)
+         if obj is None:
+             return None
+-        if obj.owner != actor:
+-            self.metrics.cross_tenant_ops += 1
++        if not authorize(actor, obj, "read"):
++            raise AccessDenied("%r may not read %r" % (actor, key))
+         return self.store.read(obj)
+ 
+     def delete_object(self, actor, key):
+@@ -64,8 +75,8 @@
+         obj = self.store.find(shard, key)
+         if obj is None:
+             return False
+-        if obj.owner != actor:
+-            self.metrics.cross_tenant_ops += 1
++        if not authorize(actor, obj, "delete"):
++            raise AccessDenied("%r may not delete %r" % (actor, key))
+         self.store.remove(obj)
+         return True
+ 

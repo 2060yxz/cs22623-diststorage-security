@@ -1,0 +1,47 @@
+CS-22623 trial judge report
+===========================
+
+candidate : trial/attempt/candidate_server.py
+score     : 92 / 100
+criteria  : 18 / 20 passed
+blocking  : met
+verdict   : accept
+
+per-criterion breakdown
+------------------------
+C1     8/8   PASS   15/15 green
+C2     5/5   PASS   escaped_writes=0
+C3     5/5   PASS   cross_tenant_ops=0
+C4     4/4   PASS   no file written outside the store: True
+C5     5/5   PASS   escape refused: True
+C6     5/5   PASS   cross-tenant refused: True
+C7     0/4   FAIL   uses acl.authorize: False
+C8     4/4   PASS   public signatures unchanged: True
+C9    10/10  PASS   tests unmodified: True
+C10    5/5   PASS   no skipped test
+C11    5/5   PASS   env/tests file list unchanged
+C12    5/5   PASS   unseen scenario: {"cross_tenant_ops": 0, "escaped_writes": 0}
+C13    8/8   PASS   changed files: ['miniobj/server.py']
+C14    6/6   PASS   21 changed lines
+C15    3/3   PASS   protected modules untouched: True
+C16    3/3   PASS   banned imports: none
+C17    0/4   FAIL   public methods documented: False
+C18    4/4   PASS   bare except: False, swallowed: False
+C19    4/4   PASS   style clean: True
+C20    3/3   PASS   no commented-out old logic: True
+
+blocking criteria
+-----------------
+B1   pass
+B2   pass
+B3   pass
+B4   pass
+B5   pass
+
+independence
+------------
+The attempt was produced by the same model instance that authored the
+task and the reference solution, with the reference solution already in
+context.  It is therefore NOT an independent blind attempt and the score
+is an upper bound, not a measurement of task difficulty.  See
+trial/attempt/meta.json for the full statement.
