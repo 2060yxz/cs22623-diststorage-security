@@ -37,5 +37,5 @@
 
 1. 试做的 92/100 **不是独立盲测**：出题与参考解的模型实例自己写的候选（见 `trial/attempt/meta.json` 的 independence 段），只能算上界。丢的两条是真丢：C7 没调用已写好的 `acl.authorize`（自己内联了比较），C17 `delete_object` 丢了 docstring。
 2. `scripts/run_tests.py --fixed` 只把参考解装进**临时副本**，交付树 `env/` 全程不被改写（这是本轮修掉的一个真 bug：原脚本会把参考解写进仓库本体）。
-3. 参考解改动 31 行（含 docstring），任务 R2 的上限是 60 行。
+3. 参考解改动 33 行（`git apply --numstat solution/patch.diff` → 22 插入 + 11 删除），任务 R2 的上限是 60 行。
 4. 参考解对绝对路径键 `/etc/passwd` 保持出厂行为（仍在分片目录内），因为任务只禁止「写到 store 之外」，且测试用例要求这一点不回归。

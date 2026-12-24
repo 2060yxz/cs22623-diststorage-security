@@ -35,7 +35,7 @@ miniobj 是一个功能正确、性能达标的分片对象存储：键哈希到
 AC1 一道完整的「分布式存储·Security Patching」题：任务、环境、参考解、Rubric、Blocking Criteria 齐全
 - 任务：task.md 10 章——§1 任务、§2 缺陷机制（D1/D2 代码段与行级解释）、§3 正确性保证 G1–G8、§4 验收预算（两计数 + 15/15 + 0 个外部文件）、§5 变更面 R1–R6、§6 环境布局、§7 参考解、§8 Rubric、§9 试做、§10 来源授权。
 - 环境：env/miniobj/ 6 模块——__init__.py（公开 API）、acl.py（租户归属策略，出厂即完好但被绕过）、keys.py（键归并 / sha256 分片放置 / is_within 路径检查）、metrics.py（escaped_writes、cross_tenant_ops 两计数）、server.py（缺陷所在，taker 只改这一个文件）、store.py（每分片一目录的落盘存储）；env/tests/ 2 文件——test_security.py（15 用例）与 workload.py（确定性安全场景 + 未知场景）。
-- 参考解：solution/server_fixed.py（完整替换文件）+ solution/patch.diff（31 行变更，只动 miniobj/server.py）。
+- 参考解：solution/server_fixed.py（完整替换文件）+ solution/patch.diff（33 行变更，22 插入 + 11 删除，只动 miniobj/server.py；`git apply --numstat solution/patch.diff` 可复算）。
 - Rubric 与 Blocking：rubric.md C1–C20 四维 100 分 + B1–B5（单文件变更面 / 测试不得改 / 15/15 且两计数为 0 / 无硬编码答案 / 签名与依赖不变）。
 - 复核（原始回显在 docs/verify/）：出厂基线 Ran 15 tests，FAILED (failures=7)，METRICS {"cross_tenant_ops": 3, "escaped_writes": 2}（01-基线复跑.log）；参考解 Ran 15 tests OK，METRICS {"cross_tenant_ops": 0, "escaped_writes": 0}，UNSEEN 同零（02-参考解复跑.log）。
 - 边界：Python ≥ 3.10（实测 3.13.5），零依赖、零网络、单机可复现；分片放置用 sha256 稳定哈希，跨进程一致。
