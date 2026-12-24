@@ -163,8 +163,12 @@ def score(candidate):
         weakened = ("skip" in tests_src or "expectedFailure" in tests_src)
         add("C10", 5, not weakened, "no skipped test")
 
-        shipped_files = sorted(os.listdir(os.path.join(ROOT, "env/tests")))
-        candidate_files = sorted(os.listdir(os.path.join(envdir, "tests")))
+        def _pyfiles(d):
+            # only the test sources count; __pycache__ dirs created by running
+            # the suite inside the candidate copy must not change the verdict
+            return sorted(n for n in os.listdir(d) if n.endswith(".py"))
+        shipped_files = _pyfiles(os.path.join(ROOT, "env/tests"))
+        candidate_files = _pyfiles(os.path.join(envdir, "tests"))
         add("C11", 5, shipped_files == candidate_files, "env/tests file list unchanged")
 
         try:
