@@ -4,8 +4,8 @@ CS-22623 — 分布式存储 · Security Patching（分片对象存储的路径�
 
 https://github.com/2060yxz/cs22623-diststorage-security
 
-交付 commit：c289ef9d743947449a127f3dc9e79725febb34da（main）。
-核验：git clone 上述地址 → git rev-parse HEAD 回显该 commit；git ls-tree -r --name-only HEAD | wc -l = 34；git ls-tree -r --name-only HEAD | grep -c pycache = 0。
+交付 commit：以 clone 后的 HEAD 为准（本文档随该提交同步）。
+核验：git clone 上述地址 → git rev-parse HEAD 回显该 commit；git ls-tree -r --name-only HEAD | wc -l = 35；git ls-tree -r --name-only HEAD | grep -c pycache = 0。
 本正文只写仓库地址，不含压缩包或网盘直链；所有复跑命令都用仓库相对路径，原始回显一律在仓库内。
 仓库根另有 AC对照与复跑.md（四条验收逐条落点 + 可复跑命令 + 期望输出）与 docs/shots/（三张验证截图）。
 
@@ -58,7 +58,7 @@ AC4 附来源与授权说明
 
 【核验命令（匿名 clone 后逐条可复现）】
 git clone https://github.com/2060yxz/cs22623-diststorage-security && cd cs22623-diststorage-security
-git rev-parse HEAD                        # c289ef9d743947449a127f3dc9e79725febb34da
+git rev-parse HEAD                        # 回显该 commit
 git ls-tree -r --name-only HEAD | wc -l   # 35
 python3 scripts/verify.py                 # 28/28 checks passed
 python3 scripts/run_tests.py              # 基线：Ran 15 tests, FAILED (failures=7)
